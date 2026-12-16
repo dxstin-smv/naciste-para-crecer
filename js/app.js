@@ -6,7 +6,7 @@
 */
 const CONFIG = {
   EMAIL_DESTINO: "josecoaching.n@gmail.com",
-  WHATSAPP_NUMERO: "52XXXXXXXXXX"
+  WHATSAPP_NUMERO: "525519326822"
 };
 
 const steps = [
@@ -279,8 +279,8 @@ form.addEventListener("submit", async event => {
   event.preventDefault();
   if (!validateStep()) return;
   const email = CONFIG.EMAIL_DESTINO.trim();
-  if (!email || email === "TU_CORREO@EJEMPLO.COM" || !email.includes("@")) {
-    errorMessage.textContent = "Antes de recibir respuestas, configura el correo de José en js/app.js.";
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    errorMessage.textContent = "Configura un correo electrónico válido en js/app.js.";
     return;
   }
   submitButton.disabled = true;
@@ -300,7 +300,7 @@ form.addEventListener("submit", async event => {
     payload.append(getEmailFieldLabel(field), response);
   }));
   try {
-    const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(email)}`, {
+    const response = await fetch(`https://formsubmit.co/ajax/${email}`, {
       method: "POST", body: payload, headers: { "Accept": "application/json" }
     });
     const result = await response.json();
